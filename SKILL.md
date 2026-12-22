@@ -8,7 +8,7 @@ description: >
 license: MIT
 metadata:
   author: Oussama Ben Hadj Dahman (cybereagle2001)
-  version: "1.1"
+  version: "1.2"
   spec_reference: "references/cvss-v31-specification_r1.pdf"
   tags:
     - first_edition
@@ -46,7 +46,12 @@ metadata:
 - **Re-Score on State Change:** Trigger a new assessment when patches, advisories, exploit maturity, or environment controls change.
 - **Scope-Aware PR Check:** Re-evaluate `PR` weights when `S` changes (`S:C` uses different `PR` constants than `S:U`).
 
-## 4. Required Output Contract
+## 4. Reference & RAG Fallback
+- **Bundled Spec:** `references/cvss-v31-specification_r1.pdf` (FIRST CVSS v3.1 Rev. 1).
+- **When to Trigger Fallback:** Only query/retrieve from this PDF when an edge case is ambiguous—such as `Scope` (`S:U` vs `S:C`) across helper libraries, `Modified` environmental overrides, vector ordering, or Appendix A `Roundup` rules.
+- **Citation Rule:** Quote the exact section/page/metric definition retrieved; do not guess formula constants from memory.
+
+## 5. Required Output Contract
 Provide:
 1. A concise per-metric rationale citing whether each value came from `evidence` or `assumption`.
 2. A machine-readable JSON block matching this schema:
