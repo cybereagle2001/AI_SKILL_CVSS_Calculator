@@ -120,5 +120,5 @@ Available console commands:
 - **Attribution:** Per FIRST CVSS v3.1 terms, always publish both the vector string and the numeric score together.
 
 ## Licence
-This AI SKILL is under ©MIT LICENCE for public use and open for developement
-original author : Oussama BEN HADJ DAHMAN (cybereagle2001)
+- This AI SKILL is under ©MIT LICENCE for public use and open for developement
+- original author : Oussama BEN HADJ DAHMAN (cybereagle2001)
