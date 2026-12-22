@@ -9,7 +9,7 @@ license: MIT
 metadata:
   author: Oussama Ben Hadj Dahman (cybereagle2001)
   version: "1.1"
-  spec_baseline: "CVSS v3.1 Specification Revision 1 (FIRST)"
+  spec_reference: "references/cvss-v31-specification_r1.pdf"
   tags:
     - first_edition
     - cvss-3.1
