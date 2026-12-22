@@ -51,7 +51,16 @@ metadata:
 - **When to Trigger Fallback:** Only query/retrieve from this PDF when an edge case is ambiguous—such as `Scope` (`S:U` vs `S:C`) across helper libraries, `Modified` environmental overrides, vector ordering, or Appendix A `Roundup` rules.
 - **Citation Rule:** Quote the exact section/page/metric definition retrieved; do not guess formula constants from memory.
 
-## 5. Required Output Contract
+## 5. Deterministic Calculator Integration
+- **Script Path:** `scripts/cvss_calc.py` (relative to this skill directory).
+- **Mandatory Math Step:** Before emitting any numeric score or severity, execute:
+  `python3 scripts/cvss_calc.py --version 3.1 --vector "<VECTOR>" --json`
+- **Fallback (if unpatched REPL only):** Pipe commands with a timeout and always end with `exit`:
+  `printf "set VERSION 3.1\nset MODE paste\nset VECTOR %s\nrun\nexit\n" "$VEC" | python3 scripts/cvss_calc.py`
+- **Failure Handling:** If `cvss` is missing or returns `ok: false`, do **not** calculate CVSS math in prose; report the missing dependency/validation error and populate `unresolved_metrics`.
+- **Scope Caveat:** For CVSS v3.1 Temporal/Environmental metrics (`E`, `RL`, `RC`, `CR`, `IR`, `AR`, `M*`), verify that the `cvss` library's `clean_vector()` preserves your optional metrics before copying `vector_string` into the final JSON.
+
+## 6. Required Output Contract
 Provide:
 1. A concise per-metric rationale citing whether each value came from `evidence` or `assumption`.
 2. A machine-readable JSON block matching this schema:
